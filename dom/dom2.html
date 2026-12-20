@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2. Modifying Element</title>
+  </head>
+  <body id="body1">
+    <!-- 2. Modifying Elements -->
+
+    <div id="boxes">
+      Hello Javascript we learn and tanvi not practicing propely but she is
+      interested in JS
+    </div>
+
+    <script>
+      let div2 = document.getElementById("boxes");
+
+      console.log("innerText Output:", div2.innerText);
+      // "Hello
+      // World" (keeps line break)
+
+      console.log("textContent Output:", div2.textContent);
+      // "Hello\n  World" (includes extra spaces & newlines)
+    </script>
+
+    <br /><br /><br />
+    <!-- 2. Changing HTML Content (.innerHTML) -->
+
+    <div id="box3"><b>Hello</b> <i>new JS </i>World</div>
+
+    <script>
+      let div = document.getElementById("box3");
+
+      console.log(div.innerHTML);
+      // Output: "<b>Hello</b> World"
+
+      let div_all = document.getElementById("body1");
+
+      console.log(div_all.innerHTML);
+    </script>
+
+    <!-- example 3 -->
+    <div id="box5">Old Text</div>
+
+    <script>
+      let div5 = document.getElementById("box5");
+      div5.innerHTML = "<h2>New <i>Hello JS heading </i></h2>";
+    </script>
+
+    <!-- example 4 -->
+
+    <div id="bbbox">this is link</div>
+
+    <script>
+      document.getElementById("bbbox").innerHTML =
+        "Click here: <a href='https://google.com'>Google</a>";
+    </script>
+
+    <br /><br /><br />
+
+    <!-- 3. Modifying Attributes (.setAttribute(), .getAttribute()) -->
+
+    <img id="myImg" src="old.png" width="600"  height="500"/>
+
+    <br /><br />
+    <button id="change-image" onclick="changeimage()">
+      change above image
+    </button>
+    <script>
+      let changeimage = function() {
+        let img = document.getElementById("myImg");
+
+        // get old src
+        console.log(img.getAttribute("src")); // "old.jpg"
+
+        // set new src
+        img.setAttribute("src", "new.png");
+        img.style.width = "680px";
+        img.style.height = "700px";
+      };
+    </script>
+  </body>
+</html>

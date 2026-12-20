@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Complete Animation</title>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- jQuery UI CDN -->
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        #box {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            position: relative;
+
+            border: 2px solid black;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 12px 25px;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h2>jQuery Animation Example</h2>
+
+    <div id="box">
+        Hello World!
+    </div>
+
+    <button id="growBox">Grow Box</button>
+
+    <script>
+
+        $("#growBox").click(function () {
+
+            $("#box").animate({
+
+                // Box Size
+                width: "300px",
+                height: "300px",
+
+                // Background Color
+                backgroundColor: "blue",
+
+                // Box Movement
+                left: "200px",
+                top: "100px",
+
+                // Opacity
+                opacity: 0.5,
+
+                // Border
+                borderWidth: "10px",
+
+                // Text Size
+                fontSize: "35px",
+
+                // Text Spacing
+                letterSpacing: "3px"
+
+            }, 1900);
+
+            // Text Color Change
+            $("#box").animate({
+                color: "yellow"
+            }, 1900);
+
+        });
+
+    </script>
+
+</body>
+</html>

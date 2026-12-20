@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <link rel="stylesheet" type="text/css" href="test.css">
+    
+</head>
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <form id="myForm">
+
+        <input type="text" id="name"
+        placeholder="Student Name">
+        <br><br>
+
+        <input type="email" id="email"
+        placeholder="Email">
+        <br><br>
+
+        <input type="text" id="mobile"
+        placeholder="Mobile Number">
+        <br><br>
+
+        <input type="text" id="course"
+        placeholder="Course Name">
+        <br><br>
+
+        <button type="submit">Register</button>
+
+        <button type="reset">Reset</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script>
+
+        // Step 1: Select the form
+        let form = document.getElementById("myForm");
+
+        // Step 2: Add submit event
+        form.addEventListener("submit", function(e) {
+
+            e.preventDefault();
+
+            // Step 3: Get input values
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let mobile = document.getElementById("mobile").value;
+            let course = document.getElementById("course").value;
+
+            // TODO: Get mobile and course values
+
+            // Step 4: Check empty fields
+            // Hint: Use if-else
+            if (name === "" || email === "" || mobile === "" || course === "") {
+                document.getElementById("message").innerText = "Please fill all fields.";
+                return;
+            }
+            else{
+
+            // Step 5: Create student object
+            let student = {
+                name: name,
+                email: email,
+                mobile: mobile,
+                course: course
+                // TODO: Add mobile and course
+            };
+
+            // Step 6: Convert object data into text
+            // Hint: Use Object.values() and join()
+            let studentData = Object.values(student).join(", ");
+
+            // Step 7: Create TXT file
+            // Hint: Use Blob()
+            let blob = new Blob([studentData], { type: "text/plain" });
+
+            // Step 8: Download TXT file
+            // Hint: Use URL.createObjectURL()
+            // Create an anchor element and use download
+            let url = URL.createObjectURL(blob);
+            let a = document.createElement("a");
+            a.href = url;
+            a.download = "student_data.txt";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            // Step 9: Show success message
+            document.getElementById("message").innerText = "Registration successful!";
+
+            // Step 10: Clear form
+            // Hint: Use form.reset()
+            form.reset();
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

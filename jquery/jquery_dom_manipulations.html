@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dom manipulations</title>
+  </head>
+  <body>
+    <h1 id="mainHeading">Dom manipulations</h1>
+    <br /><br /><br />
+    <button id="submitBtn">Submit</button>
+
+    <br /><br /><br />
+
+    <input type="text" id="name" />
+
+    <br /><br /><br />
+
+    <p id="message"></p>
+    <div id="messageBox"></div>
+    <br /><br />
+
+    <ul id="list">
+      <li>Item 1</li>
+    </ul>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- jQuery UI CDN -->
+    <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js"></script>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script>
+      $("#mainHeading").css("color", "blue");
+      //   $("#submitBtn").hide();
+      $("#message").text("You have successfully submitted the form!");
+      $("#messageBox").text("This is a message box.");
+      $("#messageBox").css("background-color", "lightgray");
+      $("#messageBox").css("padding", "10px");
+      $("#messageBox").css("border", "1px solid black");
+      $("#messageBox").html(
+        "<h2>🎉 You have successfully registered! 🎉 </h2>",
+      );
+      $("#name").val("shabbir please focus here");
+      $("#name").css("border", "2px solid green");
+      $("#list").append("<li>Item 2</li>");
+      $("#list").append("<li>Item 3</li>");
+      $("#list").prepend("<li>Item 0</li>");
+      $("#list").prepend("<li>Item -1</li>");
+      $("#list").prepend("<li>Item -2</li>");
+      $("#list").prepend("<li>Item -3</li>");
+      $("#name").before("<label>Enter Username:</label>");
+      $("#name").after("<small>We'll never share your name.</small>");
+      //   $("#name").remove();
+
+      // event handling----------------------------------
+      $("#submitBtn").click(function () {
+        alert("Form submitted!");
+      });
+
+      $("#name").focus(function () {
+        $(this).css("background-color", "lightblue");
+      });
+
+      $("#name").blur(function () {
+        $(this).css("background-color", "white");
+      });
+
+      $("#submitBtn").hover(
+        function () {
+          $(this).css("background-color", "lightblue");
+          $(this).css("font-weight", "bold");
+          $(this).css("font-size", "large");
+          $(this).css("border", "2px solid lightblue");
+        },
+        function () {
+          $(this).css("background-color", "white");
+        },
+      );
+
+      $("#submitBtn").on("click", function () {
+        $(this).text("Clicked");
+      });
+    </script>
+
+    <br /><br /><br />
+
+    <!-- feedback form example -->
+
+    <h2>Feedback Form</h2>
+    <input type="text" id="userName" placeholder="Your Name" />
+    <textarea id="userFeedback" placeholder="Your Feedback"></textarea>
+    <button id="sendBtn">Send Feedback</button>
+    <p id="thankYouMsg" style="display: none"></p>
+
+    <script>
+      $("#sendBtn").click(function () {
+        var name = $("#userName").val();
+        var feedback = $("#userFeedback").val();
+
+        if (name && feedback) {
+          $("#thankYouMsg").text(
+            "Thank you, " + name + "! We received your feedback.",
+          );
+          $("#thankYouMsg").css("color", "green").show();
+          $("#sendBtn").off("click"); // disable after one use
+        } else {
+          $("#thankYouMsg").text("Please fill in all fields.");
+          $("#thankYouMsg").css("color", "red").show();
+        }
+      });
+    </script>
+
+    <br /><br /><br />
+
+    <div id="popup" style="display: none">🎉 Success!</div>
+    <button id="successBtn">Show Success</button>
+
+    <button id="closePopup">Close</button>
+    <div id="popup">This is a notification</div>
+    <br /><br /><br />
+    <div id="faq">This is the answer to a question.</div>
+    <button id="closeFaq">Close FAQ</button>
+
+    <button id="openFaq">Open FAQ</button>
+    <div id="faq" style="display: none">This is the answer to a question.</div>
+
+    <br /><br /><br />
+
+    <div id="box" style="width: 100px; height: 100px; background: red"></div>
+    <button id="growBox">Grow Box</button>
+
+    <script>
+      $("#successBtn").click(function () {
+        $("#popup").fadeIn();
+      });
+
+      $("#closePopup").click(function () {
+        $("#popup").fadeOut();
+      });
+
+      $("#closeFaq").click(function () {
+        $("#faq").slideUp();
+      });
+
+      $("#openFaq").click(function () {
+        $("#faq").slideDown();
+      });
+
+      $("#growBox").click(function () {
+
+            $("#box").animate({
+            
+                width: "300px",
+                height: "300px",
+                opacity: 0.5,
+                left: "500px",
+                top: "300px",
+                marginLeft: "60px",
+                borderWidth: "40px"
+            }, 1900);
+
+        });
+    </script>
+
+    <br /><br /><br />
+  </body>
+</html>

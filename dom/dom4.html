@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- DOM Traversing in JavaScript -->
+  <h1 > DOM Traversing in JavaScript</h1>
+   <h2> Parent Node Traversing</h2>
+  <p>Parent Node Traversing is a way to access the parent element of a given
+    <div id="papa">
+      <p id="child1">Hello, World! anything 1</p>
+      <p id="child2">Hello, World! anything 2</p>
+      <p id="child3">Hello, World! anything 3</p>
+    </div>
+
+    <div id="uncle">
+      <p id="child1">Hello, World! anything 1</p>
+      <p id="child2">Hello, World! anything 2</p>
+      <p id="child3">Hello, World! anything 3</p>
+    </div>
+    <script>
+      let child = document.getElementById("child1");
+      console.log(child.parentNode); // Logs <div id="parent">
+    </script>
+
+
+<!-- example 2 -->
+
+ <div id="box" style="padding:20px; border:2px solid black;">
+   <button id="btn">Click Me</button>
+ </div>
+ <script>
+   document.getElementById("btn").addEventListener("click", function() {
+     this.parentElement.style.backgroundColor = "lightblue";
+   });
+ </script>
+
+<br><br><br><br>
+<!-- example 3 -->
+
+ <div id="container">
+   <p id="para1">This is a paragraph1.</p>
+   <p id="para2">This is a paragraph 2.</p>
+   <button id="removeBtn">Remove Paragraph</button>
+ </div>
+ <script>
+   document.getElementById("removeBtn").addEventListener("click", function() {
+     let para1 = document.getElementById("para1");
+     let para2 = document.getElementById("para2");
+     para1.parentNode.removeChild(para2);
+    //  para2.parentNode.removeChild(para2);
+   });
+ </script>
+<br><br><br><br>
+
+
+
+<!-- childern and childnode  -->
+
+ <ul id="list">
+   <li>Item 1</li>
+   <li>Item 2</li>
+   <li>Item 3</li>
+ </ul>
+ <script>
+   let list = document.getElementById("list");
+   console.log("Total children: ", list.children.length); // Outputs 3
+ </script>
+
+
+<!-- example 4 -->
+
+
+ <div id="containerrr">
+   <p>First Paragraph</p>
+   <p>Second Paragraph</p>
+   <p>Third Paragraph</p>
+ </div>
+ <script>
+   let container = document.getElementById("containerrr");
+   container.children[0].style.color = "red"; // First paragraph turns red
+   container.children[1].style.color = "blue"; // Second paragraph turns blue
+   container.children[2].style.color = "green"; // Third paragraph turns green
+ </script>
+
+
+  </body>
+</html>

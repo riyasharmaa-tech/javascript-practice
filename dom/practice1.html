@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript DOM</title>
+</head>
+<body>
+    <!-- 1. getElementById() -->
+    <h1 id="heading">Hello, user!</h1>
+    <button id="loginButton" onclick="updateWelcome()">Login</button>
+
+    <p class="message">Welcome to the JavaScript DOM tutorial.</p>
+    <p class="message">Learn how to manipulate the DOM using JavaScript.</p>
+    <button onclick="changecolor()">Change Color</button>
+
+    <h2>practice DOM</h2>
+    <h2>learn JavaScript</h2>
+    <h2>work with DOM</h2>
+    <button onclick="changeHeading()">Change Heading Color</button>
+
+    <h3>javascript</h3>
+    <h3>DOM</h3>
+    <h3>HTML</h3>
+    <h3>CSS</h3>
+    <button onclick="changeFirstHeading()">Change First Heading Color</button>
+    <button onclick="changeAllHeadings()">Change All Headings Color</button>
+
+    
+    <script>
+        function updateWelcome() {
+            document.getElementById("heading").innerText ="Welcome, user! please login to continue.";
+            document.getElementById("heading").style.color = "purple";
+            document.getElementById("loginButton").innerText ="learn JavaScript!";
+            document.getElementById("loginButton").style.color = "purple";
+            
+        }
+    </script>
+    <script>
+        <!-- getElementsByClassName() -->
+        function changecolor() {
+            let messages = document.getElementsByClassName("message");
+            for (let i = 0; i < messages.length; i++) {
+                messages[i].style.color = "pink";
+                messages[i].style.fontSize = "20px";
+            }
+        }
+    </script>
+
+    <!--getElementsByTagName() -->
+    <script>
+        function changeHeading() {
+            let headings = document.getElementsByTagName("h2");
+            for (let i = 0; i < headings.length; i++) {
+                headings[i].style.color = "blue";
+            }
+        }
+    </script>
+
+    <!--querySelector() -->
+    <script>
+        function changeFirstHeading() {
+            let firstHeading = document.querySelector("h3");
+            firstHeading.style.color = "yellow";
+        }
+    </script>
+
+    <!--querySelectorAll() -->
+    <script>
+        function changeAllHeadings() {
+            let allHeadings = document.querySelectorAll("h3");
+            allHeadings.forEach(heading => {
+                heading.style.color = "pink";
+            });
+        }
+    </script>
+
+    <!--modifying dom-->
+    <!--changing text content-->
+
+    <div id="hidden" style ="display:none;"> this is a hidden message!</div>
+
+    <script>
+        let div = document.getElementById("hidden");
+        console.log("innerText:", div.innerText);
+        console.log("textContent:", div.textContent);
+    </script>
+
+    <div id="text" style="white-space: pre;">this     is      a          text        content       example!</div>
+
+    <script>
+        let div2 = document.getElementById("text");
+        console.log("innerText:", div2.innerText);
+        //console.log("textContent:", div2.textContent);
+
+    </script>
+
+    <br /><br />
+
+    <!--changing html content-->
+    <div id="htmlContent"><b>This is </b> the original<b> HTML</b> content.</div>
+
+    <script>
+        let div3 = document.getElementById("htmlContent");
+        console.log("innerHTML:", div3.innerHTML);
+        div3.innerHTML = "<i>This is </i> the <b>new HTML</b> content.";
+    </script>
+
+    <br /><br />
+    <div id="link"></div>
+    <script>
+            document.getElementById("link").innerHTML = "Click here: <a href='https://google.com'>Google</a>";
+    </script> 
+
+    <br /><br />
+
+    <!--modifying attributes-->
+    <img id="Image" src="old.jpg" width="600" height="500" />
+    <img id="Image" src="new.jpg" width="600" height="500" />
+
+    <script>
+        let img = document.getElementById("Image");
+        console.log("Current src attribute:", img.getAttribute("src"));
+        img.setAttribute("src", "new.png");
+        console.log("Updated src attribute:", img.getAttribute("src"));
+    </script>
+
+    <!--changing css styles-->
+    <p id="textStyle">This is a paragraph with initial styling.</p>
+    <button id="changeStyleButton" onclick="changecolor()">Change color</button>
+
+    <script>
+        function changecolor() {
+            let paragraph = document.getElementById("textStyle");
+            paragraph.style.color = "blue";
+            paragraph.style.fontSize = "20px";
+            paragraph.style.fontWeight = "bold";
+        }
+    </script>
+    <br /><br />
+
+    <!--working with classes-->
+    <!--addeventlistener-->
+    
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

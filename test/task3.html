@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Save Form Data</title>
+</head>
+<body>
+  <h2>Registration Form</h2>
+  <label>Name:</label>
+  <input type="text" id="name" placeholder="Enter name"><br><br>
+
+  <label>Email:</label>
+  <input type="email" id="email" placeholder="Enter email"><br><br>
+
+  <button onclick="saveForm()">Save</button>
+
+  <script>
+    function saveForm() {
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+
+      localStorage.setItem("formData", JSON.stringify({ name, email }));
+      alert("Form data saved!");
+    }
+
+    window.onload = function() {
+      let savedData = JSON.parse(localStorage.getItem("formData"));
+      if (savedData) {
+        document.getElementById("name").value = savedData.name;
+        document.getElementById("email").value = savedData.email;
+      }
+    };
+  </script>
+</body>
+</html>

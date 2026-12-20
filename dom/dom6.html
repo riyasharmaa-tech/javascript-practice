@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- Working with Forms in JavaScript DOM -->
+
+    <form id="signupForm">
+      <input type="email" id="email" placeholder="Enter Email" />
+    </form>
+    <script>
+      let emailField = document.getElementById("email");
+      console.log(emailField); // Access email input
+      console.log(emailField.value); // Access email input
+    </script>
+
+    <br /><br /><br />
+
+    <!-- example 2 -->
+
+    <form id="myForm">
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+    </form>
+    <script>
+      let form = document.getElementById("myForm");
+      for (let i = 0; i < form.elements.length; i++) {
+        console.log(form.elements[i].name); // Logs all input names
+      }
+    </script>
+    <br /><br /><br />
+
+    <!-- example 3 -->
+
+    <form id="saveForm">
+      <input type="text" id="name" placeholder="Enter Name" />
+      <button type="submit">Save</button>
+    </form>
+    <script>
+      document
+        .getElementById("saveForm")
+        .addEventListener("submit", function (event) {
+          event.preventDefault();
+          let name = document.getElementById("name").value;
+          console.log("Name saved:", name);
+          alert("Name saved successfully!");
+        });
+    </script>
+    <br /><br /><br />
+
+    <!-- example 5 -->
+    <form id="validateForm">
+      <input type="text" id="userInput" placeholder="Enter Text" />
+      <input type="password" id="passwordInput" placeholder="Enter Password" />
+      <button type="submit">Submit</button>
+    </form>
+    <script>
+      document
+        .getElementById("validateForm")
+        .addEventListener("submit", function (event) {
+          let input = document.getElementById("userInput").value;
+
+          let password = document.getElementById("passwordInput").value;
+          if (input === "") {
+            alert("Field cannot be empty!");
+            event.preventDefault();
+          }
+
+          if (password.length < 6 || password.length > 12) {
+            alert("Password must be between 6 and 12 characters long!");
+            event.preventDefault();
+          }
+        });
+    </script>
+  </body>
+</html>

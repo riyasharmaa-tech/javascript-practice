@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    .clicked {
+      background-color: red;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 50px;
+    }
+
+    .highlight {
+      background-color: yellow;
+      color: rgb(37, 34, 34);
+      font-weight: bold;
+      font-size: 38px;
+      padding: 30px 50px;
+      margin: 10px;
+    }
+
+     .dark-mode { background-color: black; color: white; }
+  </style>
+  <body>
+    <!-- example 1 -->
+
+    <button id="myButton">Click Me</button>
+    <script>
+      // Adding a Class When Button Clicked & Toggling a Dark Mode Class
+      document
+        .getElementById("myButton")
+        .addEventListener("click", function () {
+          this.classList.add("clicked");
+          document.body.classList.toggle("dark-mode");
+        });
+
+      // Removing a Class on Hover and out
+
+      document
+        .getElementById("myButton")
+        .addEventListener("mouseover", function () {
+          this.classList.add("highlight");
+        });
+
+      document
+        .getElementById("myButton")
+        .addEventListener("mouseout", function () {
+          this.classList.remove("highlight");
+        });
+
+      
+    </script>
+  </body>
+</html>

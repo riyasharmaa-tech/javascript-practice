@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Theme Saver Example</title>
+    <style>
+      body.light {
+        background-color: white;
+        color: black;
+      }
+      body.dark {
+        background-color: black;
+        color: white;
+      }
+      button {
+        padding: 10px;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Choose Theme</h2>
+    <button onclick="setTheme('light')">Light Mode</button>
+    <button onclick="setTheme('dark')">Dark Mode</button>
+
+    <br /><br /><br /><br />
+    <!-- example 2 -->
+    <h2>Welcome Page</h2>
+    <input type="text" id="username" placeholder="Enter your name" />
+    <button onclick="saveName()">Save</button>
+    <p id="greet"></p>
+    
+    <script>
+      function saveName() {
+        let name = document.getElementById("username").value;
+        localStorage.setItem("username", name);
+        showGreeting();
+      }
+
+      function showGreeting() {
+        let user = localStorage.getItem("username");
+        if (user) {
+          document.getElementById("greet").innerText =
+            "Welcome back, " + user + "!";
+        }
+      }
+
+      // Load greeting if user already saved
+      window.onload = showGreeting;
+    </script>
+
+    <script>
+      function setTheme(theme) {
+        localStorage.setItem("theme", theme);
+        document.body.className = theme;
+      }
+
+      // When the page loads, apply saved theme
+      window.onload = function () {
+        let savedTheme = localStorage.getItem("theme");
+        if (savedTheme) {
+          document.body.className = savedTheme;
+        }
+      };
+    </script>
+
+
+<!-- session storage  -->
+
+<br><br><br><br>
+    <h2>Session Storage Example</h2>
+    <input type="text" id="sessionInput" placeholder="Enter something" />
+    <button onclick="saveSession()">Save to Session</button>
+    <p id="sessionDisplay"></p>
+
+    <script>
+      function saveSession() {
+        let input = document.getElementById("sessionInput").value;
+        sessionStorage.setItem("sessionData", input);
+        displaySession();
+      }
+
+      function displaySession() {
+        let data = sessionStorage.getItem("sessionData");
+        if (data) {
+          document.getElementById("sessionDisplay").innerText =
+            "Session Data: " + data;
+        }
+      }
+
+      // Load session data if available
+      window.onload = displaySession;
+    </script>
+
+
+
+
+  </body>
+</html>

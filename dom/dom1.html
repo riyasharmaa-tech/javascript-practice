@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1 id="welcome">Hello, Guest!</h1>
+    <button id="myButton" onclick="(updateWelcome(), changeText())">
+      thought
+    </button>
+    <br /><br /><br />
+    <input type="text" id="nameInput" placeholder="Enter name" />
+    <button onclick="highlightInput()">Highlight</button>
+
+
+<br><br><br>
+
+ <p class="text">Paragraph 1</p>
+ <p class="text">Paragraph 2</p>
+ <p class="text">Paragraph 1</p>
+ <p class="text">Paragraph 2</p>
+ <button onclick="changeColor()">Change Text & Color</button>
+ 
+
+<br><br><br>
+
+ <div class="box">Box 1</div>
+ <div class="box">Box 2</div>
+ <button onclick="toggleBoxes()">Toggle Boxes</button>
+
+
+ <br><br><br>
+
+ <a href="#">Link 1</a>
+ <a href="#">Link 2</a>
+ <a href="#">Link 1</a>
+ <a href="#">Link 2</a>
+ <a href="#">Link 1</a>
+ <a href="#">Link 2</a>
+ <a href="#">Link 1</a>
+ <a href="#">Link 2</a>
+ <p id="linkCount"></p>
+ 
+   
+<!-- document.querySelector() -->
+<br><br><br>
+
+  <p class="text1">First Paragraph</p>
+ <p class="text1">Second Paragraph</p>
+ <p class="text1">4th Paragraph</p>
+ <p class="text1">5th Paragraph</p>
+
+ <button onclick="changeText1()">change style of para</button>
+ <button onclick="changeText2()">change style of para</button>
+ <script>
+
+    function changeText1(){
+   document.querySelector(".text1").style.color = "red";
+    document.querySelector(".text1").style.fontSize = "30px";
+    }
+
+    function changeText2(){
+//    document.querySelectorAll(".text1").style.color = "Blue";
+    // document.querySelectorAll(".text1").style.fontSize = "40px";
+
+    document.querySelectorAll(".text1").forEach(text => { text.style.background = "lightblue"
+        ;
+        text.style.fontSize = "40px";
+         text.style.color = "purple";
+    }
+    );
+    }
+ </script>
+
+ 
+
+
+
+    <script>
+
+        // 1. document.getElementById()
+      function updateWelcome() {
+        document.getElementById("welcome").innerText =
+          "Welcome, Tanvi! please go the japan";
+          document.getElementById("welcome").style.color = "Green";
+      }
+
+      function changeText() {
+        document.getElementById("myButton").innerText = "Clicked!";
+      }
+
+      function highlightInput() {
+     document.getElementById("nameInput").style.border = "3px solid blue";
+     document.getElementById("nameInput").style.fontSize = "40px";
+     document.getElementById("nameInput").style.color = "orange";
+   }
+
+
+//    document.getElementsByClassName()
+
+ function changeColor() {
+     let paragraphs = document.getElementsByClassName("text");
+     for (let i = 0; i < paragraphs.length; i++) {
+       paragraphs[i].style.color = "blue";
+       paragraphs[i].style.fontSize = "30px";
+       paragraphs[i].innerText = "bye-bye";
+     }
+   }
+
+
+
+   function toggleBoxes() {
+     let boxes = document.getElementsByClassName("box");
+     for (let i = 0; i < boxes.length; i++) {
+       boxes[i].style.display = boxes[i].style.display === "none" ? "block" : "none";
+     }
+   }
+
+
+   let links = document.getElementsByTagName("a");
+   document.getElementById("linkCount").innerText = "Total Links: " + links.length;
+   </script>
+  </body>
+</html>

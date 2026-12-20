@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cart Counter Example</title>
+</head>
+<body>
+  <h2>🛒 Shopping Cart</h2>
+  <button onclick="addToCart()">Add Item to Cart</button>
+  <p>Items in Cart: <span id="cartCount">0</span></p>
+
+  <script>
+    function addToCart() {
+      let count = localStorage.getItem("cartCount");
+      count = count ? parseInt(count) + 1 : 1;
+      localStorage.setItem("cartCount", count);
+      document.getElementById("cartCount").innerText = count;
+    }
+
+    // Load cart count on page load
+    window.onload = function() {
+      let count = localStorage.getItem("cartCount");
+      if (count) {
+        document.getElementById("cartCount").innerText = count;
+      }
+    };
+  </script>
+</body>
+</html>

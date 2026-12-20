@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jquery examples</title>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  </head>
+  <body>
+    <div>
+      <p>This is a paragraph.</p>
+      <p>This is another paragraph.</p>
+      <h1 id="mainHeading">Welcome!</h1>
+
+      <button id="submitBtn">Submit</button>
+    </div>
+
+    <br /><br /><br />
+
+    <div>
+      <p class="info">This is some info.</p>
+      <p class="info">This is more info.</p>
+      <p class="info">This is important info.</p>
+      <p class="info">Read this carefully.</p>
+      <br /><br />
+      <input type="text" placeholder="Enter name" />
+      <input type="password" />
+<br><br>
+
+      <input type="checkbox" name="subscribe">
+<input type="radio" name="gender">
+ <br><br>
+
+<!-- registartion form  -->
+<h2 id="formTitle">Register Now</h2>
+<input type="text" class="inputField" placeholder="Enter your name">
+<input type="email" class="inputField" placeholder="Enter your email">
+<button id="registerBtn">Register</button>
+<p id="message" style="display:none;">🎉 You are registered!</p>
+    </div>
+
+    <script>
+//   registraiton form jquery
+
+    $("#registerBtn").click(function(){
+  $(".inputField").css("border", "4px solid green");
+  $("#registerBtn").hide();
+  $("#message").show();
+});
+
+      $("#mainHeading").css("color", "blue");
+
+      $("#submitBtn").hide();
+      $(".info").css("font-weight", "bold");
+      $(".info").css("color", "red");
+      $(".info").css("font-size", "30px");
+      $("div").css("background-color", "yellow");
+
+      $("input[type='text']").val("anjali please focus here");
+
+
+
+      $("input[type='checkbox']").prop("checked", true);
+      $("input[type='radio']").prop("checked", false);
+
+
+    
+
+    </script>
+
+
+
+  </body>
+</html>

@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cookie World | Cookie Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #fff8f0;
+    color: #38251c;
+}
+
+/* Header */
+header {
+    background: linear-gradient(120deg, #4b2418, #9b4829);
+    color: white;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+header .emoji {
+    font-size: 48px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+header p {
+    color: #f8d9c5;
+}
+
+/* Main */
+.container {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    margin-bottom: 22px;
+}
+
+.section-title h2 {
+    font-size: 25px;
+    color: #713b26;
+}
+
+.section-title p {
+    color: #967768;
+    margin-top: 6px;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 24px;
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(94, 48, 26, 0.07);
+    border: 1px solid #f3e4d8;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(94, 48, 26, .13);
+}
+
+.food {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+    color: #68351f;
+}
+
+.card p {
+    font-size: 13px;
+    color: #967768;
+    line-height: 1.6;
+}
+
+.card button, .action-btn {
+    margin-top: 16px;
+    background: #9b4829;
+    border: none;
+    color: white;
+    padding: 11px 17px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #71351f;
+}
+
+/* Dashboard */
+.dashboard {
+    margin-top: 40px;
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(94, 48, 26, .07);
+}
+
+.dashboard h2 {
+    color: #713b26;
+    margin-bottom: 18px;
+}
+
+.cookie-item {
+    background: #fff8f0;
+    border: 1px solid #f1dfd0;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.cookie-item strong {
+    color: #9b4829;
+}
+
+.empty {
+    color: #a38c7d;
+    font-size: 14px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.danger {
+    background: #b63838;
+}
+
+.danger:hover {
+    background: #8f2525;
+}
+
+/* Language */
+select {
+    padding: 11px;
+    border: 1px solid #e6cbbb;
+    border-radius: 8px;
+    width: 100%;
+    margin-top: 12px;
+    background: #fffaf5;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 28px;
+    color: #967768;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    .dashboard {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="emoji">🍪 🍕 🍰</div>
+    <h1>Welcome to Cookie World!</h1>
+    <p>Explore delicious treats and learn how browser cookies work.</p>
+</header>
+
+<div class="container">
+
+    <div class="section-title">
+        <h2>🍽️ Cookie Examples</h2>
+        <p>Click on your favorite items to save them in browser cookies.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="food">🍕</div>
+            <h3>Pizza Lover</h3>
+            <p>Remember your favorite food using a cookie.</p>
+            <button onclick="saveCookie('favoriteFood', 'Pizza')">
+                Love Pizza
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="food">🍔</div>
+            <h3>Burger Lover</h3>
+            <p>Save your favorite burger preference.</p>
+            <button onclick="saveCookie('favoriteFood', 'Burger')">
+                Love Burger
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="food">🍰</div>
+            <h3>Dessert Lover</h3>
+            <p>Remember your favorite sweet dessert.</p>
+            <button onclick="saveCookie('favoriteDessert', 'Chocolate Cake')">
+                Love Cake
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="food">☕</div>
+            <h3>Coffee Lover</h3>
+            <p>Save your favorite drink preference.</p>
+            <button onclick="saveCookie('favoriteDrink', 'Coffee')">
+                Love Coffee
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="food">🍩</div>
+            <h3>Donut Lover</h3>
+            <p>Save your favorite donut preference.</p>
+            <button onclick="saveCookie('favoriteDessert', 'Donut')">
+                Love Donuts
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="food">🍦</div>
+            <h3>Ice Cream Lover</h3>
+            <p>Remember your favorite ice cream.</p>
+            <button onclick="saveCookie('favoriteDessert', 'Ice Cream')">
+                Love Ice Cream
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Language Cookie -->
+    <div class="dashboard">
+        <h2>🌐 Language Preference Cookie</h2>
+        <p>Select your preferred language:</p>
+
+        <select id="language">
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="French">French</option>
+            <option value="Spanish">Spanish</option>
+        </select>
+
+        <button class="action-btn" onclick="setLanguage()">
+            Save Language
+        </button>
+    </div>
+
+    <!-- Visited Pages -->
+    <div class="dashboard">
+        <h2>📍 Visited Pages Cookie</h2>
+        <p>Track which pages a visitor has explored.</p>
+
+        <button class="action-btn" onclick="visitPage('Home')">
+            Visit Home
+        </button>
+
+        <button class="action-btn" onclick="visitPage('Menu')">
+            Visit Menu
+        </button>
+
+        <button class="action-btn" onclick="visitPage('About')">
+            Visit About
+        </button>
+
+        <button class="action-btn" onclick="visitPage('Contact')">
+            Visit Contact
+        </button>
+    </div>
+
+    <!-- Cookie Dashboard -->
+    <div class="dashboard">
+        <h2>🍪 Your Browser Cookie Dashboard</h2>
+        <p>Here you can see all the cookies stored by this demo.</p>
+
+        <div id="cookieList"></div>
+
+        <div class="actions">
+            <button class="action-btn" onclick="showCookies()">
+                🔄 Refresh Cookies
+            </button>
+
+            <button class="action-btn danger" onclick="clearCookies()">
+                🗑️ Clear Demo Cookies
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    🍪 Cookie World | Learn JavaScript Cookies with Fun ❤️
+</footer>
+
+<script>
+
+// 1. Generic Cookie Function
+function saveCookie(name, value) {
+
+    const expiry = new Date();
+    expiry.setFullYear(expiry.getFullYear() + 1);
+
+    document.cookie =
+        name + "=" + encodeURIComponent(value) +
+        "; expires=" + expiry.toUTCString() +
+        "; path=/; SameSite=Lax";
+
+    console.log("Cookie Saved:", document.cookie);
+
+    showCookies();
+}
+
+
+// 2. Language Preference Cookie
+function setLanguage() {
+
+    const lang = document.getElementById("language").value;
+
+    saveCookie("language", lang);
+
+    alert("Your language preference is saved: " + lang);
+}
+
+
+// 3. Visited Pages Cookie
+function visitPage(page) {
+
+    let visitedPages = document.cookie.replace(
+        /(?:(?:^|.*;\s*)visited\s*=\s*([^;]*).*$)|^.*$/,
+        "$1"
+    ) || "";
+
+    visitedPages += page + ", ";
+
+    saveCookie("visited", visitedPages);
+
+    console.log("User visited:", visitedPages);
+}
+
+
+// 4. Read Cookie
+function getCookie(name) {
+
+    const cookies = document.cookie.split("; ");
+
+    for (let cookie of cookies) {
+
+        const parts = cookie.split("=");
+
+        if (parts[0] === name) {
+            return decodeURIComponent(parts.slice(1).join("="));
+        }
+    }
+
+    return null;
+}
+
+
+// 5. Display All Cookies
+function showCookies() {
+
+    const cookieList = document.getElementById("cookieList");
+
+    const cookies = document.cookie.split("; ");
+
+    if (!document.cookie) {
+        cookieList.innerHTML =
+            '<p class="empty">No cookies saved yet. Try a delicious treat! 🍪</p>';
+        return;
+    }
+
+    cookieList.innerHTML = "";
+
+    cookies.forEach(function(cookie) {
+
+        const index = cookie.indexOf("=");
+
+        const name = cookie.substring(0, index);
+        const value = decodeURIComponent(cookie.substring(index + 1));
+
+        const item = document.createElement("div");
+
+        item.className = "cookie-item";
+
+        const title = document.createElement("strong");
+        title.textContent = name + ": ";
+
+        const content = document.createElement("span");
+        content.textContent = value;
+
+        item.append(title, content);
+        cookieList.appendChild(item);
+
+    });
+
+}
+
+
+// 6. Restore Language Preference
+function loadLanguage() {
+
+    const language = getCookie("language");
+
+    if (language) {
+        document.getElementById("language").value = language;
+    }
+}
+
+
+// 7. Clear Demo Cookies
+function clearCookies() {
+
+    const cookieNames = [
+        "language",
+        "visited",
+        "favoriteFood",
+        "favoriteDessert",
+        "favoriteDrink"
+    ];
+
+    cookieNames.forEach(function(name) {
+
+        document.cookie =
+            name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+
+    });
+
+    showCookies();
+
+    alert("Demo cookies cleared successfully!");
+}
+
+
+// 8. Run When Page Loads
+window.onload = function() {
+
+    loadLanguage();
+
+    // Your original Home page tracking example
+    visitPage("Home");
+
+    showCookies();
+
+};
+
+</script>
+
+</body>
+</html>

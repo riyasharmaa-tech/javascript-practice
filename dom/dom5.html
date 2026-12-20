@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- document.createElement() -->
+    <div id="container">
+
+        <!-- <p>Hello, this is a new dynamic paragraph! </p> -->
+    </div>
+    <script>
+      let para = document.createElement("p");
+
+      let heading = document.createElement("h1");
+    //   let text = document.createTextNode("This is a new dynamic heading!");
+      heading.innerText = "This is a new dynamic heading!";
+      para.innerText = "Hello, this is a new dynamic paragraph!";
+      document.getElementById("container").appendChild(heading);
+      document.getElementById("container").appendChild(para);
+    </script>
+<br><br><br><br>
+
+<!-- example 2 -->
+
+ <section id="buttons">
+
+
+ </section>
+ <script>
+   let button = document.createElement("button");
+   button.innerText = "Click Me";
+   button.id = "dynamicButton";
+   document.getElementById("buttons").appendChild(button);
+ </script>
+
+<br><br><br><br><br>
+<!-- example 4 -->
+
+ <select id="dropdown"></select>
+ <script>
+   let option1 = document.createElement("option");
+   let option2 = document.createElement("option");
+   let option3 = document.createElement("option");
+
+   option1.value = "new";
+   option1.innerText = "New Option";
+   option2.value = "old";
+   option2.innerText = "Old Option";
+   option3.value = "default";
+   option3.innerText = "Default Option";
+
+   document.getElementById("dropdown").appendChild(option1);
+   document.getElementById("dropdown").appendChild(option2);
+   document.getElementById("dropdown").appendChild(option3);
+ </script>
+
+
+<!-- example 6 -->
+
+ <ul id="listtt">
+   <li id="item1">Item 1</li>
+   <li id="item2">Item 2</li>
+   <li id="item3">Item 3</li>
+ </ul>
+ <button onclick="removeItem()">Remove</button>
+ <script>
+   function removeItem() {
+     let itemm1 = document.getElementById("item1");
+     let itemm2 = document.getElementById("item2");
+     let itemm3 = document.getElementById("item3");
+     itemm1.parentNode.removeChild(itemm2);
+     itemm3.parentNode.removeChild(itemm3);
+
+
+     
+        //  itemm3.parentNode.removeChild(itemm3); 
+   }
+ </script>
+
+ <!-- exampl e7 -->
+
+  <div id="containerrrrr">
+   <p id="old">Old Paragraph</p>
+ </div>
+ <script>
+   let newPara = document.createElement("p");
+   newPara.innerText = "New Paragraph";
+   let oldPara = document.getElementById("old");
+   document.getElementById("containerrrrr").replaceChild(newPara, oldPara);
+ </script>
+
+
+<!-- exanple 8 -->
+
+ <ul id="lissst">
+   <li id="itemmm2">Itemmm 2</li>
+ </ul>
+ <script>
+   let newItem = document.createElement("li");
+   newItem.innerText = "Itemmm 1";
+   let lissst = document.getElementById("lissst");
+   lissst.insertBefore(newItem, document.getElementById("itemmm2"));
+ </script>
+
+  </body>
+</html>

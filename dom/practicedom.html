@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information</title>
+</head>
+<body>
+
+    <h1 id="heading">Hello, Student!</h1>
+    <button onclick="changeHeading()">Change Heading</button>
+
+    <br><br><br>
+    <input type="text" id="studentName" placeholder="Enter your name">
+    <button onclick="showName()">Show Name</button>
+
+    <p id="result"></p>
+
+    <br><br>
+
+    <p class="subject">JavaScript</p>
+    <p class="subject">HTML</p>
+    <p class="subject">CSS</p>
+
+    <button onclick="changeSubjects()">Change Subjects</button>
+
+    <br><br><br>
+
+    <div class="box">Student Box 1</div>
+    <div class="box">Student Box 2</div>
+
+    <button onclick="hideBoxes()">Hide / Show Boxes</button>
+
+    <br><br><br>
+
+    <a href="#">Google</a>
+    <a href="#">YouTube</a>
+    <a href="#">Instagram</a>
+
+    <p id="totalLinks"></p>
+
+    <br><br>
+
+    <p class="message">Welcome to JavaScript</p>
+    <p class="message">Learn DOM easily</p>
+
+    <button onclick="changeFirst()">Change First Message</button>
+    <button onclick="changeAll()">Change All Messages</button>
+
+
+    <script>
+
+        // 1. getElementById()
+
+        function changeHeading() {
+            document.getElementById("heading").innerText =
+                "Welcome to JavaScript Learning!";
+
+            document.getElementById("heading").style.color = "blue";
+        }
+
+
+        // 2. getElementById() with input
+
+        function showName() {
+            let name = document.getElementById("studentName").value;
+
+            document.getElementById("result").innerText =
+                "Hello, " + name;
+        }
+
+
+        // 3. getElementsByClassName()
+
+        function changeSubjects() {
+            let subjects = document.getElementsByClassName("subject");
+
+            for (let i = 0; i < subjects.length; i++) {
+                subjects[i].style.color = "green";
+                subjects[i].style.fontSize = "25px";
+                subjects[i].innerText = "I love learning!";
+            }
+        }
+
+
+        // 4. getElementsByClassName() - Hide / Show
+
+        let isHidden = false;
+
+        function hideBoxes() {
+            let boxes = document.getElementsByClassName("box");
+
+            for (let i = 0; i < boxes.length; i++) {
+                boxes[i].style.display = isHidden ? "block" : "none";
+            }
+
+            isHidden = !isHidden;
+        }
+
+
+        // 5. getElementsByTagName()
+
+        let links = document.getElementsByTagName("a");
+
+        document.getElementById("totalLinks").innerText =
+            "Total Links: " + links.length;
+
+
+        // 6. querySelector()
+
+        function changeFirst() {
+            document.querySelector(".message").style.color = "red";
+            document.querySelector(".message").style.fontSize = "30px";
+        }
+
+
+        // 7. querySelectorAll()
+
+        function changeAll() {
+            let messages = document.querySelectorAll(".message");
+
+            messages.forEach(function(item) {
+                item.style.backgroundColor = "lightblue";
+                item.style.color = "purple";
+                item.style.fontSize = "25px";
+            });
+        }
+
+    </script>
+    <!--modifying-->
+    
+
+</body>
+</html>

@@ -1,0 +1,680 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Feedback Form</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- SweetAlert2 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+    <style>
+        /* ==============================
+           1. GLOBAL STYLING
+        ============================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #e0e7ff, #f5f3ff, #dbeafe);
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        /* ==============================
+           2. HEADER
+        ============================== */
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            animation: fadeDown 0.7s ease;
+        }
+
+        .header h1 {
+            font-size: 34px;
+            font-weight: 800;
+            color: #312e81;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        /* ==============================
+           3. FORM CARD
+        ============================== */
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(31, 41, 55, 0.09);
+            margin-bottom: 30px;
+            animation: fadeUp 0.8s ease;
+        }
+
+        .card h2 {
+            font-size: 21px;
+            margin-bottom: 22px;
+            color: #312e81;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            outline: none;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.3s;
+            background: #f8fafc;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #6366f1;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* ==============================
+           4. BUTTONS
+        ============================== */
+
+        .btn {
+            border: none;
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .submit-btn {
+            width: 100%;
+            color: white;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 8px 12px;
+            font-size: 12px;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        .clear-btn {
+            background: #ef4444;
+            color: white;
+        }
+
+        .clear-btn:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+        }
+
+        /* ==============================
+           5. TABLE SECTION
+        ============================== */
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .table-header h2 {
+            font-size: 21px;
+            color: #312e81;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        thead {
+            background: #eef2ff;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            color: #4338ca;
+            font-weight: 700;
+        }
+
+        td {
+            color: #475569;
+        }
+
+        tbody tr {
+            transition: 0.3s;
+            animation: fadeUp 0.4s ease;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* ==============================
+           6. ANIMATIONS
+        ============================== */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==============================
+           7. RESPONSIVE DESIGN
+        ============================== */
+
+        @media (max-width: 600px) {
+            body {
+                padding: 25px 12px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .table-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- PAGE HEADER -->
+        <div class="header">
+            <h1>💬 Feedback Portal</h1>
+            <p>We value your feedback. Share your thoughts with us!</p>
+        </div>
+
+        <!-- FEEDBACK FORM -->
+        <div class="card">
+
+            <h2>📝 Submit Your Feedback</h2>
+
+            <form id="feedbackForm">
+
+                <!-- User Name -->
+                <div class="form-group">
+                    <label for="userName">Your Name</label>
+                    <input
+                        type="text"
+                        id="userName"
+                        placeholder="Enter your name"
+                    >
+                </div>
+
+                <!-- User Feedback -->
+                <div class="form-group">
+                    <label for="userFeedback">Your Feedback</label>
+                    <textarea
+                        id="userFeedback"
+                        placeholder="Write your feedback here..."
+                    ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn submit-btn" id="sendBtn">
+                    Send Feedback →
+                </button>
+
+            </form>
+        </div>
+
+        <!-- FEEDBACK TABLE -->
+        <div class="card">
+
+            <div class="table-header">
+
+                <h2>📋 All Feedbacks</h2>
+
+                <button class="btn clear-btn" id="clearAll">
+                    Clear All
+                </button>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Feedback</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="feedbackTable">
+                        <!-- Data will be added dynamically using jQuery -->
+                    </tbody>
+
+                </table>
+
+                <!-- Empty Message -->
+                <div class="empty-message" id="emptyMessage">
+                    No feedback available yet. Be the first to share!
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==============================
+         JAVASCRIPT LIBRARIES
+    ============================== -->
+
+    <!-- jQuery Library -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- SweetAlert2 Library -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <script>
+
+        // ==========================================
+        // 1. GET DATA FROM LOCAL STORAGE
+        // ==========================================
+
+        // If data exists, convert JSON string into JavaScript array.
+        // Otherwise, start with an empty array.
+
+        let feedbackList = JSON.parse(
+            localStorage.getItem("feedbackData")
+        ) || [];
+
+
+        // ==========================================
+        // 2. SAVE DATA IN LOCAL STORAGE
+        // ==========================================
+
+        function saveFeedback() {
+
+            // Convert JavaScript array into JSON string.
+            // Save it inside browser's LocalStorage.
+
+            localStorage.setItem(
+                "feedbackData",
+                JSON.stringify(feedbackList)
+            );
+
+        }
+
+
+        // ==========================================
+        // 3. DISPLAY DATA IN HTML TABLE
+        // ==========================================
+
+        function displayFeedback() {
+
+            // Empty the existing table before adding fresh data.
+            $("#feedbackTable").empty();
+
+            // If no feedback is available, show empty message.
+            if (feedbackList.length === 0) {
+
+                $("#emptyMessage").show();
+                $("#clearAll").hide();
+
+                return;
+
+            }
+
+            $("#emptyMessage").hide();
+            $("#clearAll").show();
+
+            // Loop through all feedback records.
+            $.each(feedbackList, function(index, item) {
+
+                // Create a new table row.
+                // Use text() to safely display user-provided content.
+                let row = $("<tr>");
+
+                row.append($("<td>").text(index + 1));
+                row.append($("<td>").text(item.name));
+                row.append($("<td>").text(item.feedback));
+
+                // Create Delete Button.
+                let deleteBtn = $("<button>")
+                    .addClass("btn delete-btn")
+                    .text("Delete")
+                    .attr("data-id", item.id);
+
+                // Create Action Column.
+                let actionCell = $("<td>").append(deleteBtn);
+
+                row.append(actionCell);
+
+                // Add row inside the table.
+                $("#feedbackTable").append(row);
+
+            });
+
+        }
+
+
+        // ==========================================
+        // 4. FORM SUBMIT EVENT USING JQUERY
+        // ==========================================
+
+        $("#feedbackForm").submit(function(event) {
+
+            // Prevent default form submission.
+            event.preventDefault();
+
+            // Get values from input fields.
+            let name = $("#userName").val().trim();
+            let feedback = $("#userFeedback").val().trim();
+
+
+            // Validate input fields.
+            if (name === "" || feedback === "") {
+
+                Swal.fire({
+                    icon: "warning",
+                    title: "Oops!",
+                    text: "Please fill in all fields.",
+                    confirmButtonColor: "#6366f1"
+                });
+
+                return;
+
+            }
+
+
+            // Create a feedback object.
+            let feedbackObject = {
+
+                id: Date.now(),
+
+                name: name,
+
+                feedback: feedback
+
+            };
+
+
+            // Add new feedback to the array.
+            feedbackList.push(feedbackObject);
+
+
+            // Save updated array in LocalStorage.
+            saveFeedback();
+
+
+            // Update HTML table.
+            displayFeedback();
+
+
+            // Reset the form fields.
+            $("#feedbackForm")[0].reset();
+
+
+            // Show success message using SweetAlert2.
+            Swal.fire({
+
+                icon: "success",
+
+                title: "Feedback Submitted!",
+
+                text: "Thank you, " + name + "! We received your feedback.",
+
+                confirmButtonText: "Great!",
+
+                confirmButtonColor: "#6366f1",
+
+                timer: 2500,
+
+                timerProgressBar: true
+
+            });
+
+        });
+
+
+        // ==========================================
+        // 5. DELETE SINGLE FEEDBACK
+        // ==========================================
+
+        // Event delegation is used because Delete buttons
+        // are created dynamically inside the table.
+
+        $("#feedbackTable").on("click", ".delete-btn", function() {
+
+            // Get the ID of selected feedback.
+            let feedbackId = Number($(this).attr("data-id"));
+
+            // Ask for confirmation before deleting.
+            Swal.fire({
+
+                title: "Are you sure?",
+
+                text: "You want to delete this feedback?",
+
+                icon: "warning",
+
+                showCancelButton: true,
+
+                confirmButtonColor: "#ef4444",
+
+                cancelButtonColor: "#64748b",
+
+                confirmButtonText: "Yes, Delete!"
+
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+
+                    // Remove selected feedback from array.
+                    feedbackList = feedbackList.filter(function(item) {
+
+                        return item.id !== feedbackId;
+
+                    });
+
+                    // Update LocalStorage.
+                    saveFeedback();
+
+                    // Refresh the table.
+                    displayFeedback();
+
+                    Swal.fire({
+
+                        icon: "success",
+
+                        title: "Deleted!",
+
+                        text: "Feedback deleted successfully.",
+
+                        timer: 1500,
+
+                        showConfirmButton: false
+
+                    });
+
+                }
+
+            });
+
+        });
+
+
+        // ==========================================
+        // 6. CLEAR ALL FEEDBACK
+        // ==========================================
+
+        $("#clearAll").click(function() {
+
+            Swal.fire({
+
+                title: "Clear All Feedbacks?",
+
+                text: "All saved feedback will be deleted!",
+
+                icon: "warning",
+
+                showCancelButton: true,
+
+                confirmButtonColor: "#ef4444",
+
+                cancelButtonColor: "#64748b",
+
+                confirmButtonText: "Yes, Clear All!"
+
+            }).then((result) => {
+
+                if (result.isConfirmed) {
+
+                    // Empty the feedback array.
+                    feedbackList = [];
+
+                    // Update LocalStorage.
+                    saveFeedback();
+
+                    // Update table.
+                    displayFeedback();
+
+                    Swal.fire({
+
+                        icon: "success",
+
+                        title: "Cleared!",
+
+                        text: "All feedbacks have been removed.",
+
+                        timer: 1500,
+
+                        showConfirmButton: false
+
+                    });
+
+                }
+
+            });
+
+        });
+
+
+        // ==========================================
+        // 7. LOAD SAVED DATA WHEN PAGE OPENS
+        // ==========================================
+
+        // This function runs when the page loads.
+        // It reads saved data from LocalStorage and displays it.
+
+        $(document).ready(function() {
+
+            displayFeedback();
+
+        });
+
+    </script>
+
+</body>
+</html>
